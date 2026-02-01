@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obbo - Ensemble contre le gaspillage alimentaire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Manrope', -apple-system, sans-serif;
+    }
+    
+    .heading-font {
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+    }
+
+    /* Advanced gradient backgrounds */
+    .mesh-gradient {
+      background: 
+        radial-gradient(at 27% 37%, hsla(215,98%,61%,0.12) 0px, transparent 50%),
+        radial-gradient(at 97% 21%, hsla(125,98%,72%,0.15) 0px, transparent 50%),
+        radial-gradient(at 52% 99%, hsla(354,98%,61%,0.12) 0px, transparent 50%),
+        radial-gradient(at 10% 29%, hsla(256,96%,67%,0.1) 0px, transparent 50%),
+        radial-gradient(at 97% 96%, hsla(38,60%,74%,0.1) 0px, transparent 50%),
+        radial-gradient(at 33% 50%, hsla(222,67%,73%,0.1) 0px, transparent 50%),
+        radial-gradient(at 79% 53%, hsla(343,68%,79%,0.1) 0px, transparent 50%);
+    }
+
+    /* Animated gradient orbs */
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.4;
+      animation: float-around 20s ease-in-out infinite;
+    }
+
+    @keyframes float-around {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      33% {
+        transform: translate(50px, -50px) scale(1.1);
+      }
+      66% {
+        transform: translate(-30px, 30px) scale(0.9);
+      }
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Glass morphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-dark {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(16, 185, 129, 0.8);
+      }
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      animation: marquee 40s linear infinite;
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-fade-in-left {
+      animation: fadeInLeft 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-fade-in-right {
+      animation: fadeInRight 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-scale-in {
+      animation: scaleIn 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-slide-down {
+      animation: slideDown 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-700 { animation-delay: 0.7s; }
+    .delay-800 { animation-delay: 0.8s; }
+
+    /* Hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .button-hover {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button-hover::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .button-hover:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    /* Number counter animation */
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Parallax effect */
+    .parallax {
+      transition: transform 0.3s ease-out;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #10b981;
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #059669;
+    }
+
+    /* Interactive map pins */
+    .map-pin {
+      animation: bounce-pin 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce-pin {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Glowing border effect */
+    .glow-border {
+      position: relative;
+      border: 2px solid transparent;
+      background: linear-gradient(white, white) padding-box,
+                  linear-gradient(135deg, #10b981, #3b82f6) border-box;
+    }
+
+    /* Text gradient */
+    .text-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Shine effect */
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+      );
+      transform: rotate(45deg);
+      animation: shine 3s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      }
+      100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+      }
+    }
+
+    /* Progress ring */
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 1s ease-out;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: relative;
+    }
+
+    .tooltip::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+      border-radius: 6px;
+      font-size: 14px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .tooltip:hover::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* Video placeholder */
+    .video-placeholder {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: loading 2s infinite;
+    }
+
+    @keyframes loading {
+      to {
+        left: 100%;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Floating Navigation -->
+   <nav id="navbar" class="fixed top-6 left-6 z-50 transition-all duration-500 animate-slide-down">
+    <div class="glass rounded-full px-8 py-4 shadow-2xl">
+     <div class="flex items-center justify-center gap-12">
+      <div class="flex items-center gap-3">
+       <div class="relative">
+        <div id="logo-glow" class="absolute inset-0 rounded-xl blur-lg opacity-60"></div>
+        <div id="logo-bg" class="relative w-11 h-11 rounded-xl flex items-center justify-center">
+         <img src="logo obbo.png" alt="Obbo Logo" class="w-full h-full object-contain rounded-xl" />
+        </div>
+       </div><span id="logo-text" class="text-2xl font-bold heading-font">obbo</span>
+      </div>
+      <div class="hidden lg:flex items-center gap-8"><a href="#mission" id="nav-link-1" class="font-medium hover:opacity-60 transition-all">Mission</a> <a href="#features" id="nav-link-2" class="font-medium hover:opacity-60 transition-all">Fonctionnalités</a> <a href="#how-it-works" id="nav-link-3" class="font-medium hover:opacity-60 transition-all">Comment ça marche</a> <a href="#impact" id="nav-link-4" class="font-medium hover:opacity-60 transition-all">Impact</a> <a href="#testimonials" id="nav-link-5" class="font-medium hover:opacity-60 transition-all">Témoignages</a>
+      </div><a href="https://chat.whatsapp.com/Jdbdvr8200U04NCvPse41N" target="_blank" id="nav-cta" class="button-hover px-6 py-3 rounded-full font-bold text-sm shadow-lg inline-block"> Réserver via WhatsApp </a>
+     </div>
+    </div>
+   </nav><!-- Hero Section with Advanced Effects -->
+   <section id="hero-section" class="relative min-h-screen flex items-center justify-center overflow-hidden mesh-gradient"><!-- Animated background orbs -->
+    <div id="orb-1" class="floating-orb w-96 h-96 top-20 -left-20"></div>
+    <div id="orb-2" class="floating-orb w-80 h-80 bottom-20 right-10" style="animation-delay: -7s;"></div>
+    <div id="orb-3" class="floating-orb w-64 h-64 top-1/3 right-1/4" style="animation-delay: -14s;"></div>
+    <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 relative z-10">
+     <div class="text-center max-w-5xl mx-auto"><!-- Announcement badge -->
+      <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full mb-8 glass animate-scale-in" id="hero-badge">
+       <div class="w-2 h-2 rounded-full animate-pulse" id="badge-dot"></div><span class="text-sm font-semibold">🎉 Déjà +500K utilisateurs engagés</span>
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+       </svg>
+      </div><!-- Main headline with gradient -->
+      <h1 id="hero-title" class="text-6xl md:text-7xl lg:text-8xl font-extrabold leading-tight mb-8 heading-font animate-fade-in-up delay-100">Sauvez des repas,<br><span class="text-gradient">économisez l'argent</span></h1>
+      <p id="hero-subtitle" class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto opacity-80 animate-fade-in-up delay-200">Rejoignez le mouvement anti-gaspi et récupérez des repas délicieux à prix réduit tout en protégeant notre planète. Chaque panier sauvé compte.</p><!-- CTA Buttons -->
+      <div class="flex flex-wrap justify-center gap-4 mb-16 animate-fade-in-up delay-300"><a href="https://chat.whatsapp.com/Jdbdvr8200U04NCvPse41N" target="_blank" id="hero-cta-primary" class="group button-hover px-8 py-5 rounded-full font-bold text-lg shadow-2xl flex items-center gap-3">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+        </svg><span id="hero-cta-text">Rejoignez la communauté</span>
+        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg></a> <a href="https://chat.whatsapp.com/Jdbdvr8200U04NCvPse41N" target="_blank" id="hero-cta-secondary" class="group button-hover px-8 py-5 rounded-full font-bold text-lg flex items-center gap-3 glass">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-5.031 1.378c-1.536.946-2.823 2.31-3.682 3.882C2.713 10.5 2 12.131 2 13.961c0 1.65.292 3.25.822 4.784l-1.49 5.541 5.694-1.49c1.45.364 2.945.571 4.466.571h4.26c5.215 0 9.456-4.242 9.456-9.456 0-2.51-.962-4.873-2.715-6.626-1.754-1.752-4.089-2.715-6.574-2.715" />
+        </svg> Réservez votre place 
+        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg></a>
+      </div><!-- Trust indicators -->
+      <div class="flex flex-wrap justify-center items-center gap-8 animate-fade-in-up delay-400">
+       <div class="flex items-center gap-3">
+        <div class="flex -space-x-2">
+         <div id="avatar-1" class="w-10 h-10 rounded-full border-2 flex items-center justify-center">
+          👩
+         </div>
+         <div id="avatar-2" class="w-10 h-10 rounded-full border-2 flex items-center justify-center">
+          👨
+         </div>
+         <div id="avatar-3" class="w-10 h-10 rounded-full border-2 flex items-center justify-center">
+          👩‍🦱
+         </div>
+         <div id="avatar-4" class="w-10 h-10 rounded-full border-2 flex items-center justify-center">
+          🧑
+         </div>
+         <div id="avatar-5" class="w-10 h-10 rounded-full border-2 flex items-center justify-center text-sm font-bold">
+          +500K
+         </div>
+        </div>
+        <div class="text-left">
+         <div class="flex gap-0.5 mb-1"><span class="text-yellow-400">★</span> <span class="text-yellow-400">★</span> <span class="text-yellow-400">★</span> <span class="text-yellow-400">★</span> <span class="text-yellow-400">★</span>
+         </div>
+         <p class="text-sm font-semibold">4.9/5 sur les stores</p>
+        </div>
+       </div>
+       <div class="h-8 w-px opacity-20" id="divider-1"></div>
+       <div class="text-left">
+        <p class="text-2xl font-bold">10M+</p>
+        <p class="text-sm opacity-70">Repas sauvés</p>
+       </div>
+       <div class="h-8 w-px opacity-20" id="divider-2"></div>
+       <div class="text-left">
+        <p class="text-2xl font-bold">50K+</p>
+        <p class="text-sm opacity-70">Partenaires</p>
+       </div>
+      </div>
+     </div><!-- Animated phone mockups -->
+     <div class="relative mt-20 animate-fade-in-up delay-500">
+      <div class="flex justify-center items-end gap-6 perspective-1000"><!-- Left phone -->
+       <div class="card-hover relative">
+        <div id="phone-1-frame" class="w-64 h-[520px] rounded-[2.5rem] p-3 shadow-2xl shine">
+         <div id="phone-1-screen" class="w-full h-full rounded-[2rem] overflow-hidden relative">
+          <div class="absolute top-0 left-0 right-0 h-20 z-10"></div>
+          <div class="p-5 pt-16">
+           <div class="flex justify-between items-center mb-6">
+            <div>
+             <p class="text-xs opacity-60">Labas 👋</p>
+             <p class="font-bold text-lg">Bilal</p>
+            </div>
+            <div id="phone-1-avatar" class="w-10 h-10 rounded-full flex items-center justify-center">
+             👨
+            </div>
+           </div>
+           <div id="phone-1-search" class="rounded-xl p-3 mb-4 text-sm flex items-center gap-2">
+            <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg><span class="opacity-50">Rechercher...</span>
+           </div>
+           <p class="font-bold text-sm mb-3">Près de vous</p>
+           <div class="space-y-2">
+            <div id="phone-1-card" class="rounded-xl p-3 flex gap-3">
+             <div id="phone-1-img" class="w-14 h-14 rounded-lg flex items-center justify-center text-xl">
+              🥐
+             </div>
+             <div class="flex-1 min-w-0">
+              <p class="font-semibold text-sm truncate">Boulangerie Aziza</p>
+              <p class="text-xs opacity-60">Panier surprise</p>
+              <div class="flex justify-between items-center mt-1"><span class="font-bold text-sm" id="phone-1-price">1DH</span> <span class="text-xs line-through opacity-40">2DH</span>
+              </div>
+             </div>
+            </div>
+            <div id="phone-1-card-2" class="rounded-xl p-3 flex gap-3">
+             <div id="phone-1-img-2" class="w-14 h-14 rounded-lg flex items-center justify-center text-xl">
+              🍰
+             </div>
+             <div class="flex-1 min-w-0">
+              <p class="font-semibold text-sm truncate">Pâtisserie Maroc</p>
+              <p class="text-xs opacity-60">Box gourmande</p>
+              <div class="flex justify-between items-center mt-1"><span class="font-bold text-sm" id="phone-1-price-2">4,50DH</span> <span class="text-xs line-through opacity-40">15DH</span>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Center phone (larger) -->
+       <div class="card-hover relative z-10">
+        <div id="phone-2-frame" class="w-72 h-[580px] rounded-[3rem] p-3 shadow-2xl shine">
+         <div id="phone-2-screen" class="w-full h-full rounded-[2.5rem] overflow-hidden relative">
+          <div class="absolute top-0 left-0 right-0 h-24 z-10"></div><img src="data:image/svg+xml,%3Csvg width='288' height='580' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='288' height='580' fill='%2310b981'/%3E%3Ctext x='50%25' y='50%25' font-size='48' text-anchor='middle' dominant-baseline='middle' fill='white' opacity='0.3'%3E🗺️%3C/text%3E%3C/svg%3E" alt="Map view" class="w-full h-full object-cover" loading="lazy" onerror="this.src=''; this.style.display='none';">
+          <div class="absolute inset-0 flex items-center justify-center">
+           <div class="map-pin">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center shadow-lg" id="map-pin">
+             <div class="text-2xl">
+              📍
+             </div>
+            </div>
+           </div>
+          </div>
+          <div class="absolute bottom-6 left-4 right-4">
+           <div id="map-card" class="glass-dark rounded-2xl p-4">
+            <div class="flex gap-3">
+             <div id="map-card-img" class="w-16 h-16 rounded-xl flex items-center justify-center text-2xl">
+              🍕
+             </div>
+             <div class="flex-1 text-white">
+              <p class="font-bold">Pizza Express</p>
+              <p class="text-sm opacity-80">À 200m • Ferme à 19h</p>
+              <div class="flex items-center gap-2 mt-2"><span class="font-bold text-lg">5,99DH</span> <span class="text-xs line-through opacity-50">18DH</span> <span class="ml-auto px-2 py-1 rounded-lg text-xs font-bold" id="map-badge">3 restants</span>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Right phone -->
+       <div class="card-hover relative">
+        <div id="phone-3-frame" class="w-64 h-[520px] rounded-[2.5rem] p-3 shadow-2xl shine">
+         <div id="phone-3-screen" class="w-full h-full rounded-[2rem] overflow-hidden relative">
+          <div class="absolute top-0 left-0 right-0 h-20 z-10"></div>
+          <div class="p-5 pt-16">
+           <div class="text-center mb-6">
+            <div class="text-6xl mb-3">
+             🎉
+            </div>
+            <p class="font-bold text-xl mb-2">Commande réservée !</p>
+            <p class="text-sm opacity-60">À récupérer aujourd'hui</p>
+           </div>
+           <div id="phone-3-card" class="rounded-xl p-4 mb-4">
+            <div class="flex justify-between items-center mb-3">
+             <p class="font-bold">Couscous Palace</p><span class="px-2 py-1 rounded-lg text-xs font-bold" id="phone-3-badge">Confirmé</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm opacity-70 mb-2">
+             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+             </svg><span>18h30 - 19h00</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm opacity-70">
+             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+             </svg><span>12 rue des Lilas</span>
+            </div>
+           </div>
+           <div id="phone-3-impact" class="rounded-xl p-4">
+            <p class="font-bold text-sm mb-3">Votre impact</p>
+            <div class="flex justify-around">
+             <div class="text-center">
+              <p class="text-2xl font-bold" id="impact-meals">127</p>
+              <p class="text-xs opacity-60">Repas sauvés</p>
+             </div>
+             <div class="text-center">
+              <p class="text-2xl font-bold" id="impact-co2">89kg</p>
+              <p class="text-xs opacity-60">CO₂ évité</p>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Floating badges -->
+      <div class="absolute -left-12 top-32 glass rounded-2xl px-4 py-3 shadow-xl animate-bounce" style="animation-duration: 3s;">
+       <p class="text-3xl mb-1">💰</p>
+       <p class="font-bold text-sm">-70%</p>
+      </div>
+      <div class="absolute -right-12 top-48 glass rounded-2xl px-4 py-3 shadow-xl animate-bounce" style="animation-duration: 2.5s; animation-delay: 0.5s;">
+       <p class="text-3xl mb-1">🌱</p>
+       <p class="font-bold text-sm">Eco</p>
+      </div>
+     </div>
+    </div><!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+     <div class="flex flex-col items-center gap-2">
+      <p class="text-sm opacity-50 font-medium">Découvrir</p>
+      <svg class="w-6 h-6 opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+     </div>
+    </div>
+   </section><!-- Animated Stats Counter -->
+   <section id="stats-section" class="relative py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="text-center p-8 card-hover rounded-3xl" id="stat-card-1">
+       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4" id="stat-icon-1"><span class="text-3xl">🍽️</span>
+       </div>
+       <p class="stat-number text-5xl font-extrabold mb-2 heading-font" id="stat-number-1">10M+</p>
+       <p class="opacity-70 font-medium">Repas sauvés du gaspillage</p>
+      </div>
+      <div class="text-center p-8 card-hover rounded-3xl" id="stat-card-2">
+       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4" id="stat-icon-2"><span class="text-3xl">🏪</span>
+       </div>
+       <p class="stat-number text-5xl font-extrabold mb-2 heading-font" id="stat-number-2">50K+</p>
+       <p class="opacity-70 font-medium">Commerces partenaires actifs</p>
+      </div>
+      <div class="text-center p-8 card-hover rounded-3xl" id="stat-card-3">
+       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4" id="stat-icon-3"><span class="text-3xl">🌍</span>
+       </div>
+       <p class="stat-number text-5xl font-extrabold mb-2 heading-font" id="stat-number-3">25K</p>
+       <p class="opacity-70 font-medium">Tonnes de CO₂ économisées</p>
+      </div>
+      <div class="text-center p-8 card-hover rounded-3xl" id="stat-card-4">
+       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4" id="stat-icon-4"><span class="text-3xl">👥</span>
+       </div>
+       <p class="stat-number text-5xl font-extrabold mb-2 heading-font" id="stat-number-4">500K+</p>
+       <p class="opacity-70 font-medium">Utilisateurs engagés</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Mission Section -->
+   <section id="mission" class="py-32 relative overflow-hidden">
+    <div id="orb-4" class="floating-orb w-96 h-96 -bottom-48 -right-48"></div>
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div><span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-6 animate-fade-in-left" id="mission-badge"> Notre mission </span>
+       <h2 id="mission-title" class="text-5xl md:text-6xl font-extrabold mb-6 heading-font animate-fade-in-left delay-100">Ensemble contre le gaspillage alimentaire</h2>
+       <p id="mission-description" class="text-xl opacity-80 mb-8 animate-fade-in-left delay-200">Chaque année en France, 10 millions de tonnes de nourriture parfaitement consommable finissent à la poubelle. C'est un désastre écologique et économique. Avec Obbo, nous transformons ce problème en opportunité pour tous.</p>
+       <div class="space-y-6 animate-fade-in-left delay-300">
+        <div class="flex gap-4">
+         <div id="mission-icon-1" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 text-2xl">
+          🌱
+         </div>
+         <div>
+          <h4 class="font-bold text-lg mb-1">Impact environnemental direct</h4>
+          <p class="opacity-70">Chaque repas sauvé c'est 2,5kg de CO₂ en moins dans l'atmosphère</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div id="mission-icon-2" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 text-2xl">
+          💡
+         </div>
+         <div>
+          <h4 class="font-bold text-lg mb-1">Économies intelligentes</h4>
+          <p class="opacity-70">Jusqu'à 70% d'économies sur des produits de qualité premium</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div id="mission-icon-3" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 text-2xl">
+          🤝
+         </div>
+         <div>
+          <h4 class="font-bold text-lg mb-1">Commerce local valorisé</h4>
+          <p class="opacity-70">Soutenez vos artisans et commerçants de quartier</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div id="mission-icon-4" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 text-2xl">
+          🎯
+         </div>
+         <div>
+          <h4 class="font-bold text-lg mb-1">Action concrète quotidienne</h4>
+          <p class="opacity-70">Un geste simple qui fait vraiment la différence</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="relative animate-fade-in-right delay-200">
+       <div class="relative"><!-- Impact visualization -->
+        <div id="impact-viz-card" class="rounded-3xl p-10 shadow-2xl relative overflow-hidden">
+         <div class="relative z-10">
+          <div class="text-center mb-8">
+           <p class="text-7xl mb-4">🌍</p>
+           <p class="text-6xl font-extrabold mb-2 heading-font" id="impact-number">25 000</p>
+           <p class="text-xl opacity-70">tonnes de CO₂ économisées</p>
+          </div>
+          <div class="grid grid-cols-3 gap-4 mb-6">
+           <div class="text-center p-4 rounded-xl" id="impact-metric-1">
+            <p class="text-3xl font-bold mb-1">100K</p>
+            <p class="text-xs opacity-70">Vols Paris-NY évités</p>
+           </div>
+           <div class="text-center p-4 rounded-xl" id="impact-metric-2">
+            <p class="text-3xl font-bold mb-1">500K</p>
+            <p class="text-xs opacity-70">Arbres préservés</p>
+           </div>
+           <div class="text-center p-4 rounded-xl" id="impact-metric-3">
+            <p class="text-3xl font-bold mb-1">2M</p>
+            <p class="text-xs opacity-70">Litres d'eau économisés</p>
+           </div>
+          </div>
+          <div id="progress-bar-container" class="rounded-full h-3 overflow-hidden">
+           <div id="progress-bar" class="h-full rounded-full transition-all duration-1000" style="width: 68%;"></div>
+          </div>
+          <p class="text-center text-sm opacity-60 mt-3">68% vers notre objectif 2024</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Features Section with Icons -->
+   <section id="features" class="py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-20"><span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-6" id="features-badge"> Fonctionnalités </span>
+      <h2 id="features-title" class="text-5xl md:text-6xl font-extrabold mb-6 heading-font">Une expérience pensée pour vous</h2>
+      <p class="text-xl opacity-70 max-w-3xl mx-auto">Découvrez toutes les fonctionnalités qui font d'Obbo l'application anti-gaspi la plus complète du marché</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Feature 1 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden group" id="feature-card-1">
+       <div class="relative z-10">
+        <div id="feature-icon-bg-1" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 text-3xl">
+         🗺️
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Carte interactive</h3>
+        <p class="opacity-70 leading-relaxed">Visualisez en temps réel tous les paniers disponibles autour de vous avec distance et horaires de retrait</p>
+       </div>
+      </div><!-- Feature 2 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden group" id="feature-card-2">
+       <div class="relative z-10">
+        <div id="feature-icon-bg-2" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 text-3xl">
+         🔔
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Notifications intelligentes</h3>
+        <p class="opacity-70 leading-relaxed">Recevez des alertes personnalisées quand vos commerces préférés mettent en ligne de nouveaux paniers</p>
+       </div>
+      </div><!-- Feature 3 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden group" id="feature-card-3">
+       <div class="relative z-10">
+        <div id="feature-icon-bg-3" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 text-3xl">
+         ⚡
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Réservation instantanée</h3>
+        <p class="opacity-70 leading-relaxed">Réservez votre panier en un clic, payez dans l'app et récupérez-le au créneau de votre choix</p>
+       </div>
+      </div><!-- Feature 4 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden group" id="feature-card-4">
+       <div class="relative z-10">
+        <div id="feature-icon-bg-4" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 text-3xl">
+         📊
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Suivi d'impact personnel</h3>
+        <p class="opacity-70 leading-relaxed">Visualisez votre contribution écologique : repas sauvés, CO₂ évité, argent économisé</p>
+       </div>
+      </div><!-- Feature 5 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden group" id="feature-card-5">
+       <div class="relative z-10">
+        <div id="feature-icon-bg-5" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 text-3xl">
+         ❤️
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Favoris &amp; historique</h3>
+        <p class="opacity-70 leading-relaxed">Sauvegardez vos commerces favoris et retrouvez facilement votre historique de commandes</p>
+       </div>
+      </div><!-- Feature 6 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden group" id="feature-card-6">
+       <div class="relative z-10">
+        <div id="feature-icon-bg-6" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 text-3xl">
+         🎁
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Programme de fidélité</h3>
+        <p class="opacity-70 leading-relaxed">Gagnez des points à chaque panier sauvé et débloquez des récompenses exclusives</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- How It Works -->
+   <section id="how-it-works" class="py-32 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-20"><span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-6" id="how-badge"> Simplicité avant tout </span>
+      <h2 id="how-title" class="text-5xl md:text-6xl font-extrabold mb-6 heading-font">Comment ça marche ?</h2>
+      <p class="text-xl opacity-70 max-w-3xl mx-auto">En 3 étapes simples, rejoignez le mouvement anti-gaspi et commencez à faire la différence</p>
+     </div>
+     <div class="relative"><!-- Connection line -->
+      <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-1 -translate-y-1/2" id="connection-line"></div>
+      <div class="grid lg:grid-cols-3 gap-12 relative z-10"><!-- Step 1 -->
+       <div class="text-center">
+        <div class="relative inline-block mb-8">
+         <div id="step-circle-1" class="w-32 h-32 rounded-full flex items-center justify-center relative z-10 mx-auto shadow-2xl"><span class="text-5xl">📱</span>
+         </div>
+         <div id="step-number-1" class="absolute -top-2 -right-2 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-lg">
+          1
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Téléchargez gratuitement</h3>
+        <p class="opacity-70 leading-relaxed">Installez Obbo sur iOS ou Android en quelques secondes. Créez votre compte et définissez vos préférences.</p>
+       </div><!-- Step 2 -->
+       <div class="text-center">
+        <div class="relative inline-block mb-8">
+         <div id="step-circle-2" class="w-32 h-32 rounded-full flex items-center justify-center relative z-10 mx-auto shadow-2xl"><span class="text-5xl">🔍</span>
+         </div>
+         <div id="step-number-2" class="absolute -top-2 -right-2 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-lg">
+          2
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Explorez les offres</h3>
+        <p class="opacity-70 leading-relaxed">Découvrez les paniers surprise disponibles près de vous : boulangeries, restaurants, supermarchés...</p>
+       </div><!-- Step 3 -->
+       <div class="text-center">
+        <div class="relative inline-block mb-8">
+         <div id="step-circle-3" class="w-32 h-32 rounded-full flex items-center justify-center relative z-10 mx-auto shadow-2xl"><span class="text-5xl">🎉</span>
+         </div>
+         <div id="step-number-3" class="absolute -top-2 -right-2 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-lg">
+          3
+         </div>
+        </div>
+        <h3 class="text-2xl font-bold mb-4">Réservez et savourez</h3>
+        <p class="opacity-70 leading-relaxed">Réservez votre panier, récupérez-le au créneau indiqué et régalez-vous tout en sauvant la planète !</p>
+       </div>
+      </div>
+     </div><!-- Video/Demo placeholder -->
+     <div class="mt-20">
+      <div class="rounded-3xl aspect-video max-w-4xl mx-auto shadow-2xl overflow-hidden">
+       <video width="100%" height="100%" controls class="w-full h-full object-cover">
+        <source src="Obbo vid.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+       </video>
+      </div>
+     </div>
+    </div>
+   </section><!-- Partners Marquee -->
+   <section class="py-24 overflow-hidden" id="partners-section">
+    <div class="max-w-7xl mx-auto px-6 mb-12">
+     <div class="text-center"><span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-6" id="partners-badge"> Nos partenaires </span>
+      <h2 class="text-5xl md:text-6xl font-extrabold mb-6 heading-font">Ils nous font confiance</h2>
+      <p class="text-xl opacity-70 max-w-3xl mx-auto">Plus de 50 000 commerces partenaires dans toute la France</p>
+     </div>
+    </div><!-- Infinite scroll logos -->
+    <div class="relative">
+     <div class="flex gap-8 animate-marquee">
+      <div id="partner-logo-1" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🥖
+      </div>
+      <div id="partner-logo-2" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍰
+      </div>
+      <div id="partner-logo-3" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍕
+      </div>
+      <div id="partner-logo-4" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🥗
+      </div>
+      <div id="partner-logo-5" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍣
+      </div>
+      <div id="partner-logo-6" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       ☕
+      </div>
+      <div id="partner-logo-7" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍔
+      </div>
+      <div id="partner-logo-8" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🥐
+      </div><!-- Duplicate for seamless loop -->
+      <div id="partner-logo-1-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🥖
+      </div>
+      <div id="partner-logo-2-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍰
+      </div>
+      <div id="partner-logo-3-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍕
+      </div>
+      <div id="partner-logo-4-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🥗
+      </div>
+      <div id="partner-logo-5-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍣
+      </div>
+      <div id="partner-logo-6-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       ☕
+      </div>
+      <div id="partner-logo-7-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🍔
+      </div>
+      <div id="partner-logo-8-dup" class="w-40 h-40 rounded-2xl flex items-center justify-center shrink-0 text-5xl card-hover">
+       🥐
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials -->
+   <section id="testimonials" class="py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-20"><span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-6" id="testimonials-badge"> Témoignages </span>
+      <h2 class="text-5xl md:text-6xl font-extrabold mb-6 heading-font">Ils adorent Obbo</h2>
+      <p class="text-xl opacity-70 max-w-3xl mx-auto">Découvrez les histoires inspirantes de notre communauté engagée</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- Testimonial 1 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden" id="testimonial-card-1">
+       <div class="relative z-10">
+        <div class="flex gap-1 mb-4 text-yellow-400 text-xl">
+         ★★★★★
+        </div>
+        <p class="mb-6 leading-relaxed opacity-90">"Obbo a complètement changé ma façon de faire mes courses ! Je découvre de nouveaux commerces chaque semaine et j'économise vraiment beaucoup. C'est génial de se régaler tout en agissant pour la planète."</p>
+        <div class="flex items-center gap-3">
+         <div id="testimonial-avatar-1" class="w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+          👩
+         </div>
+         <div>
+          <p class="font-bold">Marie Laurent</p>
+          <p class="text-sm opacity-60">Paris 11ème • 247 repas sauvés</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Testimonial 2 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden" id="testimonial-card-2">
+       <div class="relative z-10">
+        <div class="flex gap-1 mb-4 text-yellow-400 text-xl">
+         ★★★★★
+        </div>
+        <p class="mb-6 leading-relaxed opacity-90">"En tant que restaurateur, Obbo nous aide à valoriser nos invendus au lieu de les jeter. C'est une solution gagnant-gagnant qui attire de nouveaux clients fidèles. Je recommande à tous mes confrères !"</p>
+        <div class="flex items-center gap-3">
+         <div id="testimonial-avatar-2" class="w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+          👨‍🍳
+         </div>
+         <div>
+          <p class="font-bold">Thomas Rousseau</p>
+          <p class="text-sm opacity-60">Restaurateur à Lyon</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Testimonial 3 -->
+      <div class="card-hover p-8 rounded-3xl relative overflow-hidden" id="testimonial-card-3">
+       <div class="relative z-10">
+        <div class="flex gap-1 mb-4 text-yellow-400 text-xl">
+         ★★★★★
+        </div>
+        <p class="mb-6 leading-relaxed opacity-90">"Étudiante avec un budget serré, Obbo est devenu indispensable ! Je mange sain et varié pour 3 fois moins cher. L'app est super intuitive et le choix est incroyable. Un vrai coup de cœur !"</p>
+        <div class="flex items-center gap-3">
+         <div id="testimonial-avatar-3" class="w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+          👩‍🎓
+         </div>
+         <div>
+          <p class="font-bold">Emma Dubois</p>
+          <p class="text-sm opacity-60">Bordeaux • 189 repas sauvés</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Rating summary -->
+     <div class="mt-16 text-center">
+      <div class="inline-flex items-center gap-6 glass rounded-full px-8 py-4">
+       <div>
+        <p class="text-4xl font-extrabold heading-font">4.9</p>
+        <div class="flex gap-0.5 text-yellow-400">
+         ★★★★★
+        </div>
+       </div>
+       <div class="h-12 w-px opacity-20" id="rating-divider"></div>
+       <div class="text-left">
+        <p class="font-bold">Note moyenne</p>
+        <p class="text-sm opacity-60">Basée sur +50K avis</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Impact Visualization -->
+   <section id="impact" class="py-32 relative overflow-hidden">
+    <div id="orb-5" class="floating-orb w-96 h-96 top-20 left-10"></div>
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-20"><span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-6" id="impact-full-badge"> Impact collectif </span>
+      <h2 class="text-5xl md:text-6xl font-extrabold mb-6 heading-font">Notre impact grandissant</h2>
+      <p class="text-xl opacity-70 max-w-3xl mx-auto">Ensemble, nous créons un mouvement qui change vraiment les choses</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Environmental Impact -->
+      <div class="card-hover p-10 rounded-3xl" id="impact-env-card">
+       <div class="text-center mb-8">
+        <div class="text-6xl mb-4">
+         🌍
+        </div>
+        <h3 class="text-3xl font-bold mb-2 heading-font">Impact Environnemental</h3>
+       </div>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-semibold">CO₂ économisé</span> <span class="font-bold">25 000 tonnes</span>
+         </div>
+         <div class="h-3 rounded-full overflow-hidden" id="progress-co2-bg">
+          <div id="progress-co2" class="h-full rounded-full" style="width: 83%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-semibold">Eau économisée</span> <span class="font-bold">2M litres</span>
+         </div>
+         <div class="h-3 rounded-full overflow-hidden" id="progress-water-bg">
+          <div id="progress-water" class="h-full rounded-full" style="width: 67%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-semibold">Terres préservées</span> <span class="font-bold">500K m²</span>
+         </div>
+         <div class="h-3 rounded-full overflow-hidden" id="progress-land-bg">
+          <div id="progress-land" class="h-full rounded-full" style="width: 75%;"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Social Impact -->
+      <div class="card-hover p-10 rounded-3xl" id="impact-social-card">
+       <div class="text-center mb-8">
+        <div class="text-6xl mb-4">
+         💚
+        </div>
+        <h3 class="text-3xl font-bold mb-2 heading-font">Impact Social</h3>
+       </div>
+       <div class="space-y-6">
+        <div class="flex items-center justify-between p-4 rounded-xl" id="social-metric-1">
+         <div class="flex items-center gap-3"><span class="text-2xl">👥</span> <span class="font-semibold">Communauté active</span>
+         </div><span class="font-bold text-xl">500K+</span>
+        </div>
+        <div class="flex items-center justify-between p-4 rounded-xl" id="social-metric-2">
+         <div class="flex items-center gap-3"><span class="text-2xl">🏪</span> <span class="font-semibold">Commerces soutenus</span>
+         </div><span class="font-bold text-xl">50K+</span>
+        </div>
+        <div class="flex items-center justify-between p-4 rounded-xl" id="social-metric-3">
+         <div class="flex items-center gap-3"><span class="text-2xl">💰</span> <span class="font-semibold">Économies totales</span>
+         </div><span class="font-bold text-xl">45M DH</span>
+        </div>
+        <div class="flex items-center justify-between p-4 rounded-xl" id="social-metric-4">
+         <div class="flex items-center gap-3"><span class="text-2xl">🎯</span> <span class="font-semibold">Villes couvertes</span>
+         </div><span class="font-bold text-xl">500+</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Final CTA -->
+   <section class="py-32" id="cta-final-section">
+    <div class="max-w-5xl mx-auto px-6">
+     <div class="glow-border rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden" id="cta-final-card">
+      <div id="orb-6" class="floating-orb w-64 h-64 -top-32 -left-32"></div>
+      <div id="orb-7" class="floating-orb w-64 h-64 -bottom-32 -right-32"></div>
+      <div class="relative z-10">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 glass" id="cta-final-badge"><span class="text-2xl">🚀</span> <span class="font-bold">Rejoignez-nous maintenant</span>
+       </div>
+       <h2 id="cta-final-title" class="text-5xl md:text-6xl font-extrabold mb-6 heading-font">Prêt à faire la différence ?</h2>
+       <p id="cta-final-subtitle" class="text-xl opacity-80 mb-12 max-w-2xl mx-auto">Téléchargez Obbo gratuitement et rejoignez la communauté des 500K+ utilisateurs qui sauvent des repas chaque jour.</p>
+       <div class="flex flex-wrap justify-center gap-4 mb-12"><button id="cta-final-primary" class="group button-hover px-8 py-5 rounded-full font-bold text-lg shadow-2xl flex items-center gap-3">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+         </svg><span id="cta-final-button-text">Réserver maintenant</span>
+         <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+         </svg></button> <button id="cta-final-secondary" class="group button-hover px-8 py-5 rounded-full font-bold text-lg flex items-center gap-3 glass">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
+         </svg> Google Play </button>
+       </div>
+       <div class="flex flex-wrap justify-center items-center gap-8 text-sm">
+        <div class="flex items-center gap-2">
+         <svg class="w-5 h-5 text-green-500" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+         </svg><span>100% gratuit</span>
+        </div>
+        <div class="flex items-center gap-2">
+         <svg class="w-5 h-5 text-green-500" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+         </svg><span>Sans engagement</span>
+        </div>
+        <div class="flex items-center gap-2">
+         <svg class="w-5 h-5 text-green-500" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+         </svg><span>Disponible partout en France</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-20 relative" id="footer">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16"><!-- Brand column -->
+      <div class="lg:col-span-2">
+       <div class="flex items-center gap-3 mb-6">
+        <div id="footer-logo-bg" class="w-12 h-12 rounded-xl flex items-center justify-center">
+         <img src="logo obbo.png" alt="Obbo Logo" class="w-full h-full object-contain rounded-xl" />
+        </div><span class="text-3xl font-bold heading-font" id="footer-logo-text">obbo</span>
+       </div>
+       <p class="opacity-70 mb-6 leading-relaxed">La première application française de lutte contre le gaspillage alimentaire. Ensemble, sauvons des repas et protégeons notre planète.</p>
+       <div class="flex gap-3"><a href="#" class="w-11 h-11 rounded-xl flex items-center justify-center transition-all hover:scale-110" id="footer-social-1">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+         </svg></a> <a href="#" class="w-11 h-11 rounded-xl flex items-center justify-center transition-all hover:scale-110" id="footer-social-2">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="#" class="w-11 h-11 rounded-xl flex items-center justify-center transition-all hover:scale-110" id="footer-social-3">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+         </svg></a> <a href="#" class="w-11 h-11 rounded-xl flex items-center justify-center transition-all hover:scale-110" id="footer-social-4">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+         </svg></a>
+       </div>
+      </div><!-- Links columns -->
+      <div>
+       <h4 class="font-bold text-lg mb-4">L'application</h4>
+       <ul class="space-y-3 opacity-70">
+        <li><a href="#features" class="hover:opacity-100 transition-opacity">Fonctionnalités</a></li>
+        <li><a href="#how-it-works" class="hover:opacity-100 transition-opacity">Comment ça marche</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Tarifs</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">FAQ</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-bold text-lg mb-4">Entreprise</h4>
+       <ul class="space-y-3 opacity-70">
+        <li><a href="#" class="hover:opacity-100 transition-opacity">À propos</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Blog</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Carrières</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Presse</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-bold text-lg mb-4">Support</h4>
+       <ul class="space-y-3 opacity-70">
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Centre d'aide</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Contact</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Devenir partenaire</a></li>
+        <li><a href="#" class="hover:opacity-100 transition-opacity">Sécurité</a></li>
+       </ul>
+      </div>
+     </div><!-- Bottom bar -->
+     <div class="border-t pt-8" id="footer-bottom">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 opacity-60">
+       <p>© 2025 Obbo. Tous droits réservés.</p>
+       <div class="flex gap-6 text-sm"><a href="#" class="hover:opacity-100 transition-opacity">Mentions légales</a> <a href="#" class="hover:opacity-100 transition-opacity">Confidentialité</a> <a href="#" class="hover:opacity-100 transition-opacity">CGU</a> <a href="#" class="hover:opacity-100 transition-opacity">Cookies</a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#ffffff',
+      surface_color: '#f8fafc',
+      text_color: '#0f172a',
+      primary_action_color: '#10b981',
+      secondary_action_color: '#3b82f6',
+      font_family: 'Manrope',
+      font_size: 16,
+      hero_title: 'Sauvez des repas,\néconomisez l\'argent',
+      hero_subtitle: 'Rejoignez le mouvement anti-gaspi et récupérez des repas délicieux à prix réduit tout en protégeant notre planète. Chaque panier sauvé compte.',
+      hero_cta_text: 'Rejoignez la communauté',
+      mission_title: 'Ensemble contre le gaspillage alimentaire',
+      mission_description: 'Chaque année en France, 10 millions de tonnes de nourriture parfaitement consommable finissent à la poubelle. C\'est un désastre écologique et économique. Avec Obbo, nous transformons ce problème en opportunité pour tous.',
+      features_title: 'Une expérience pensée pour vous',
+      how_title: 'Comment ça marche ?',
+      cta_title: 'Prêt à faire la différence ?',
+      cta_subtitle: 'Téléchargez Obbo gratuitement et rejoignez la communauté des 500K+ utilisateurs qui sauvent des repas chaque jour.',
+      cta_button_text: 'Télécharger maintenant'
+    };
+
+    let config = { ...defaultConfig };
+
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryAction = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryAction = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      // Apply font
+      document.body.style.fontFamily = `${fontFamily}, -apple-system, sans-serif`;
+
+      // Apply background
+      const appWrapper = document.getElementById('app-wrapper');
+      if (appWrapper) appWrapper.style.backgroundColor = bgColor;
+
+      // Apply text color globally
+      document.body.style.color = textColor;
+
+      // Update text content
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) {
+        heroTitle.textContent = (config.hero_title || defaultConfig.hero_title).replace('\\n', '\n');
+        heroTitle.style.fontSize = `${fontSize * 4}px`;
+      }
+
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroSubtitle) {
+        heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+        heroSubtitle.style.fontSize = `${fontSize * 1.25}px`;
+      }
+
+      const heroCtaText = document.getElementById('hero-cta-text');
+      if (heroCtaText) heroCtaText.textContent = config.hero_cta_text || defaultConfig.hero_cta_text;
+
+      const missionTitle = document.getElementById('mission-title');
+      if (missionTitle) {
+        missionTitle.textContent = config.mission_title || defaultConfig.mission_title;
+        missionTitle.style.fontSize = `${fontSize * 3.5}px`;
+      }
+
+      const missionDescription = document.getElementById('mission-description');
+      if (missionDescription) {
+        missionDescription.textContent = config.mission_description || defaultConfig.mission_description;
+        missionDescription.style.fontSize = `${fontSize * 1.25}px`;
+      }
+
+      const featuresTitle = document.getElementById('features-title');
+      if (featuresTitle) {
+        featuresTitle.textContent = config.features_title || defaultConfig.features_title;
+        featuresTitle.style.fontSize = `${fontSize * 3.5}px`;
+      }
+
+      const howTitle = document.getElementById('how-title');
+      if (howTitle) {
+        howTitle.textContent = config.how_title || defaultConfig.how_title;
+        howTitle.style.fontSize = `${fontSize * 3.5}px`;
+      }
+
+      const ctaFinalTitle = document.getElementById('cta-final-title');
+      if (ctaFinalTitle) {
+        ctaFinalTitle.textContent = config.cta_title || defaultConfig.cta_title;
+        ctaFinalTitle.style.fontSize = `${fontSize * 3.5}px`;
+      }
+
+      const ctaFinalSubtitle = document.getElementById('cta-final-subtitle');
+      if (ctaFinalSubtitle) {
+        ctaFinalSubtitle.textContent = config.cta_subtitle || defaultConfig.cta_subtitle;
+        ctaFinalSubtitle.style.fontSize = `${fontSize * 1.25}px`;
+      }
+
+      const ctaFinalButtonText = document.getElementById('cta-final-button-text');
+      if (ctaFinalButtonText) ctaFinalButtonText.textContent = config.cta_button_text || defaultConfig.cta_button_text;
+
+      // Apply BACKGROUND color
+      const heroSection = document.getElementById('hero-section');
+      if (heroSection) heroSection.style.backgroundColor = bgColor;
+
+      const statsSection = document.getElementById('stats-section');
+      if (statsSection) statsSection.style.backgroundColor = surfaceColor;
+
+      // Apply SURFACE color (cards, panels)
+      ['stat-card-1', 'stat-card-2', 'stat-card-3', 'stat-card-4'].forEach(id => {
+        const card = document.getElementById(id);
+        if (card) {
+          card.style.backgroundColor = surfaceColor;
+          card.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+        }
+      });
+
+      ['feature-card-1', 'feature-card-2', 'feature-card-3', 'feature-card-4', 'feature-card-5', 'feature-card-6'].forEach(id => {
+        const card = document.getElementById(id);
+        if (card) {
+          card.style.backgroundColor = surfaceColor;
+          card.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+        }
+      });
+
+      ['testimonial-card-1', 'testimonial-card-2', 'testimonial-card-3'].forEach(id => {
+        const card = document.getElementById(id);
+        if (card) {
+          card.style.backgroundColor = surfaceColor;
+          card.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+        }
+      });
+
+      const impactVizCard = document.getElementById('impact-viz-card');
+      if (impactVizCard) {
+        impactVizCard.style.backgroundColor = surfaceColor;
+        impactVizCard.style.boxShadow = '0 20px 60px rgba(0,0,0,0.1)';
+      }
+
+      const impactEnvCard = document.getElementById('impact-env-card');
+      if (impactEnvCard) {
+        impactEnvCard.style.backgroundColor = surfaceColor;
+        impactEnvCard.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+      }
+
+      const impactSocialCard = document.getElementById('impact-social-card');
+      if (impactSocialCard) {
+        impactSocialCard.style.backgroundColor = surfaceColor;
+        impactSocialCard.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+      }
+
+      // Phone mockups
+      ['phone-1-frame', 'phone-2-frame', 'phone-3-frame'].forEach(id => {
+        const phone = document.getElementById(id);
+        if (phone) phone.style.backgroundColor = textColor;
+      });
+
+      ['phone-1-screen', 'phone-2-screen', 'phone-3-screen'].forEach(id => {
+        const screen = document.getElementById(id);
+        if (screen) screen.style.backgroundColor = surfaceColor;
+      });
+
+      ['phone-1-card', 'phone-1-card-2', 'phone-3-card', 'phone-3-impact'].forEach(id => {
+        const card = document.getElementById(id);
+        if (card) card.style.backgroundColor = `${primaryAction}15`;
+      });
+
+      ['phone-1-search'].forEach(id => {
+        const search = document.getElementById(id);
+        if (search) search.style.backgroundColor = `${textColor}10`;
+      });
+
+      // Apply TEXT color
+      ['logo-text', 'footer-logo-text'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.color = textColor;
+      });
+
+      ['nav-link-1', 'nav-link-2', 'nav-link-3', 'nav-link-4', 'nav-link-5'].forEach(id => {
+        const link = document.getElementById(id);
+        if (link) link.style.color = textColor;
+      });
+
+      ['divider-1', 'divider-2', 'rating-divider'].forEach(id => {
+        const div = document.getElementById(id);
+        if (div) div.style.backgroundColor = textColor;
+      });
+
+      // Apply PRIMARY ACTION color (buttons, CTAs)
+      const navCta = document.getElementById('nav-cta');
+      if (navCta) {
+        navCta.style.backgroundColor = primaryAction;
+        navCta.style.color = '#ffffff';
+      }
+
+      ['hero-cta-primary', 'cta-final-primary'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.style.backgroundColor = primaryAction;
+          btn.style.color = '#ffffff';
+        }
+      });
+
+      const logoBg = document.getElementById('logo-bg');
+      if (logoBg) logoBg.style.backgroundColor = `${primaryAction}20`;
+
+      const logoGlow = document.getElementById('logo-glow');
+      if (logoGlow) logoGlow.style.backgroundColor = primaryAction;
+
+      ['badge-dot', 'progress-bar', 'progress-co2', 'progress-water', 'progress-land'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.backgroundColor = primaryAction;
+      });
+
+      ['phone-1-price', 'phone-1-price-2', 'impact-number'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.color = primaryAction;
+      });
+
+      ['step-number-1', 'step-number-2', 'step-number-3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.backgroundColor = primaryAction;
+          el.style.color = '#ffffff';
+        }
+      });
+
+      ['mission-badge', 'features-badge', 'how-badge', 'partners-badge', 'testimonials-badge', 'impact-full-badge'].forEach(id => {
+        const badge = document.getElementById(id);
+        if (badge) {
+          badge.style.backgroundColor = `${primaryAction}20`;
+          badge.style.color = primaryAction;
+        }
+      });
+
+      ['hero-badge', 'cta-final-badge'].forEach(id => {
+        const badge = document.getElementById(id);
+        if (badge) {
+          badge.style.backgroundColor = `${primaryAction}15`;
+          badge.style.color = textColor;
+        }
+      });
+
+      // Apply SECONDARY ACTION color
+      ['orb-1', 'orb-2', 'orb-3', 'orb-4', 'orb-5', 'orb-6', 'orb-7'].forEach(id => {
+        const orb = document.getElementById(id);
+        if (orb) orb.style.backgroundColor = secondaryAction;
+      });
+
+      ['hero-cta-secondary', 'cta-final-secondary'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.style.backgroundColor = surfaceColor;
+          btn.style.color = textColor;
+          btn.style.border = `2px solid ${textColor}20`;
+        }
+      });
+
+      ['stat-icon-1', 'stat-icon-2', 'stat-icon-3', 'stat-icon-4'].forEach(id => {
+        const icon = document.getElementById(id);
+        if (icon) icon.style.backgroundColor = `${secondaryAction}20`;
+      });
+
+      ['mission-icon-1', 'mission-icon-2', 'mission-icon-3', 'mission-icon-4'].forEach(id => {
+        const icon = document.getElementById(id);
+        if (icon) icon.style.backgroundColor = `${secondaryAction}20`;
+      });
+
+      ['feature-icon-bg-1', 'feature-icon-bg-2', 'feature-icon-bg-3', 'feature-icon-bg-4', 'feature-icon-bg-5', 'feature-icon-bg-6'].forEach(id => {
+        const icon = document.getElementById(id);
+        if (icon) icon.style.backgroundColor = `${secondaryAction}20`;
+      });
+
+      ['step-circle-1', 'step-circle-2', 'step-circle-3'].forEach(id => {
+        const circle = document.getElementById(id);
+        if (circle) {
+          circle.style.backgroundColor = surfaceColor;
+          circle.style.border = `3px solid ${secondaryAction}`;
+        }
+      });
+
+      const connectionLine = document.getElementById('connection-line');
+      if (connectionLine) connectionLine.style.backgroundColor = `${secondaryAction}30`;
+
+      ['avatar-1', 'avatar-2', 'avatar-3', 'avatar-4', 'avatar-5'].forEach(id => {
+        const avatar = document.getElementById(id);
+        if (avatar) {
+          avatar.style.backgroundColor = surfaceColor;
+          avatar.style.borderColor = secondaryAction;
+        }
+      });
+
+      ['phone-1-avatar', 'phone-1-img', 'phone-1-img-2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.backgroundColor = `${secondaryAction}30`;
+      });
+
+      const mapPin = document.getElementById('map-pin');
+      if (mapPin) mapPin.style.backgroundColor = surfaceColor;
+
+      const mapCardImg = document.getElementById('map-card-img');
+      if (mapCardImg) mapCardImg.style.backgroundColor = `${secondaryAction}30`;
+
+      ['map-badge', 'phone-3-badge'].forEach(id => {
+        const badge = document.getElementById(id);
+        if (badge) {
+          badge.style.backgroundColor = `${secondaryAction}30`;
+          badge.style.color = textColor;
+        }
+      });
+
+      ['impact-metric-1', 'impact-metric-2', 'impact-metric-3'].forEach(id => {
+        const metric = document.getElementById(id);
+        if (metric) metric.style.backgroundColor = `${secondaryAction}10`;
+      });
+
+      ['social-metric-1', 'social-metric-2', 'social-metric-3', 'social-metric-4'].forEach(id => {
+        const metric = document.getElementById(id);
+        if (metric) metric.style.backgroundColor = `${secondaryAction}10`;
+      });
+
+      ['testimonial-avatar-1', 'testimonial-avatar-2', 'testimonial-avatar-3'].forEach(id => {
+        const avatar = document.getElementById(id);
+        if (avatar) avatar.style.backgroundColor = `${secondaryAction}20`;
+      });
+
+      ['partner-logo-1', 'partner-logo-2', 'partner-logo-3', 'partner-logo-4', 'partner-logo-5', 'partner-logo-6', 'partner-logo-7', 'partner-logo-8',
+       'partner-logo-1-dup', 'partner-logo-2-dup', 'partner-logo-3-dup', 'partner-logo-4-dup', 'partner-logo-5-dup', 'partner-logo-6-dup', 'partner-logo-7-dup', 'partner-logo-8-dup'].forEach(id => {
+        const logo = document.getElementById(id);
+        if (logo) {
+          logo.style.backgroundColor = surfaceColor;
+          logo.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+        }
+      });
+
+      ['progress-co2-bg', 'progress-water-bg', 'progress-land-bg'].forEach(id => {
+        const bg = document.getElementById(id);
+        if (bg) bg.style.backgroundColor = `${secondaryAction}20`;
+      });
+
+      const ctaFinalCard = document.getElementById('cta-final-card');
+      if (ctaFinalCard) {
+        ctaFinalCard.style.backgroundColor = surfaceColor;
+        ctaFinalCard.style.boxShadow = '0 20px 60px rgba(0,0,0,0.15)';
+      }
+
+      // Footer
+      const footer = document.getElementById('footer');
+      if (footer) {
+        footer.style.backgroundColor = surfaceColor;
+        footer.style.color = textColor;
+      }
+
+      const footerLogoBg = document.getElementById('footer-logo-bg');
+      if (footerLogoBg) footerLogoBg.style.backgroundColor = `${primaryAction}20`;
+
+      ['footer-social-1', 'footer-social-2', 'footer-social-3', 'footer-social-4'].forEach(id => {
+        const social = document.getElementById(id);
+        if (social) {
+          social.style.backgroundColor = `${textColor}10`;
+          social.style.color = textColor;
+        }
+      });
+
+      const footerBottom = document.getElementById('footer-bottom');
+      if (footerBottom) footerBottom.style.borderColor = `${textColor}20`;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => { config.primary_action_color = value; window.elementSdk.setConfig({ primary_action_color: value }); }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => { config.secondary_action_color = value; window.elementSdk.setConfig({ secondary_action_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ['hero_cta_text', cfg.hero_cta_text || defaultConfig.hero_cta_text],
+        ['mission_title', cfg.mission_title || defaultConfig.mission_title],
+        ['mission_description', cfg.mission_description || defaultConfig.mission_description],
+        ['features_title', cfg.features_title || defaultConfig.features_title],
+        ['how_title', cfg.how_title || defaultConfig.how_title],
+        ['cta_title', cfg.cta_title || defaultConfig.cta_title],
+        ['cta_subtitle', cfg.cta_subtitle || defaultConfig.cta_subtitle],
+        ['cta_button_text', cfg.cta_button_text || defaultConfig.cta_button_text]
+      ]);
+    }
+
+    // Navbar scroll effect
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        navbar.style.transform = 'translateX(-50%) translateY(-20px)';
+        navbar.style.opacity = '0';
+      } else {
+        navbar.style.transform = 'translateX(-50%) translateY(0)';
+        navbar.style.opacity = '1';
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bf7f8cc60a5e179',t:'MTc2ODY3NTEzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
